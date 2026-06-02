@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - University Health Clinic</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">
+        <h1>University Health Clinic</h1>
+        <p class="tagline">Admin Dashboard</p>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>Admin Login</h1>
+      <p>Access appointment requests and manage clinic scheduling.</p>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="container">
+      <div class="appointment-form" style="max-width: 900px; margin: 0 auto;">
+        <div id="dashboardContent"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <h3>University Health Clinic</h3>
+          <p>Providing exceptional healthcare services to the university community since 1995.</p>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Contact Info</h3>
+          <ul>
+            <li>📍 KMU CAMPUS</li>
+            <li>📞 0767080270</li>
+            <li>✉️ threat23von@gmail.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 University Health Clinic. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const dashboardContent = document.getElementById('dashboardContent');
+
+    async function fetchAdminStatus() {
+      const response = await fetch('/api/admin/status');
+      if (!response.ok) {
+        return { loggedIn: false };
+      }
+      return response.json();
+    }
+
+    async function renderLogin() {
+      dashboardContent.innerHTML = `
+        <h3>Administrator Sign In</h3>
+        <form id="adminLoginForm">
+          <div class="form-group">
+            <label for="adminUsername">Username</label>
+            <input type="text" id="adminUsername" name="username" required>
+          </div>
+          <div class="form-group">
+            <label for="adminPassword">Password</label>
+            <input type="password" id="adminPassword" name="password" required>
+          </div>
+          <button type="submit" class="btn-primary">Login</button>
+          <p id="loginMessage" style="margin-top: 1rem; color: #d45252;"></p>
+        </form>
+      `;
+
+      document.getElementById('adminLoginForm').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const username = document.getElementById('adminUsername').value;
+        const password = document.getElementById('adminPassword').value;
+        const message = document.getElementById('loginMessage');
+
+        const response = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password }),
+        });
+
+        if (response.ok) {
+          await renderDashboard();
+          return;
+        }
+
+        const result = await response.json();
+        message.textContent = result.error || 'Login failed. Please try again.';
+      });
+    }
+
+    async function fetchAdminData(path) {
+      const response = await fetch(path);
+      if (!response.ok) {
+        throw new Error('Unauthorized or unable to load data.');
+      }
+      return response.json();
+    }
+
+    function createTable(title, headers, rowsHtml) {
+      return `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+          <div>
+            <h3>${title}</h3>
+            <p class="small-text">Manage the records stored in the clinic database.</p>
+          </div>
+          <button id="logoutButton" class="btn-secondary">Logout</button>
+        </div>
+        <div style="margin-bottom: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <button class="btn-secondary" data-section="appointments">Appointments</button>
+          <button class="btn-secondary" data-section="patients">Patients</button>
+          <button class="btn-secondary" data-section="staff">Staff</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+              <tr style="background: #1e3a8a; color: white;">
+                ${headers.map((header) => `<th style="padding: 0.75rem; text-align:left;">${header}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    async function renderSection(section) {
+      try {
+        let data;
+        let headers = [];
+        let rowsHtml = '';
+
+        switch (section) {
+          case 'patients':
+            data = await fetchAdminData('/api/admin/patients');
+            headers = ['#', 'Name', 'Email', 'Phone', 'Student ID', 'Date of Birth', 'Joined'];
+            rowsHtml = data.patients.map((patient, index) => `
+              <tr>
+                <td style="padding: 0.75rem;">${index + 1}</td>
+                <td style="padding: 0.75rem;">${patient.firstName} ${patient.lastName}</td>
+                <td style="padding: 0.75rem;">${patient.email}</td>
+                <td style="padding: 0.75rem;">${patient.phone}</td>
+                <td style="padding: 0.75rem;">${patient.studentId || '-'}</td>
+                <td style="padding: 0.75rem;">${patient.dateOfBirth || '-'}</td>
+                <td style="padding: 0.75rem;">${new Date(patient.createdAt).toLocaleString()}</td>
+              </tr>
+            `).join('');
+            if (!rowsHtml) {
+              rowsHtml = '<tr><td colspan="7" style="padding: 1rem; color: #444;">No patients recorded yet.</td></tr>';
+            }
+            dashboardContent.innerHTML = createTable('Patient Records', headers, rowsHtml);
+            break;
+          case 'staff':
+            data = await fetchAdminData('/api/admin/staff');
+            headers = ['#', 'Username', 'Role', 'Email', 'Created'];
+            rowsHtml = data.staff.map((member, index) => `
+              <tr>
+                <td style="padding: 0.75rem;">${index + 1}</td>
+                <td style="padding: 0.75rem;">${member.username}</td>
+                <td style="padding: 0.75rem;">${member.role}</td>
+                <td style="padding: 0.75rem;">${member.email}</td>
+                <td style="padding: 0.75rem;">${new Date(member.createdAt).toLocaleString()}</td>
+              </tr>
+            `).join('');
+            if (!rowsHtml) {
+              rowsHtml = '<tr><td colspan="5" style="padding: 1rem; color: #444;">No staff records available.</td></tr>';
+            }
+            dashboardContent.innerHTML = createTable('Staff Accounts', headers, rowsHtml);
+            break;
+          default:
+            data = await fetchAdminData('/api/admin/appointments');
+            headers = ['#', 'Name', 'Email', 'Phone', 'Type', 'Preferred Slot', 'Status', 'Requested'];
+            rowsHtml = data.appointments.map((appointment, index) => `
+              <tr>
+                <td style="padding: 0.75rem;">${index + 1}</td>
+                <td style="padding: 0.75rem;">${appointment.firstName} ${appointment.lastName}</td>
+                <td style="padding: 0.75rem;">${appointment.email}</td>
+                <td style="padding: 0.75rem;">${appointment.phone}</td>
+                <td style="padding: 0.75rem;">${appointment.appointmentType}</td>
+                <td style="padding: 0.75rem;">${appointment.preferredDate} ${appointment.preferredTime}</td>
+                <td style="padding: 0.75rem;">${appointment.status}</td>
+                <td style="padding: 0.75rem;">${new Date(appointment.createdAt).toLocaleString()}</td>
+              </tr>
+            `).join('');
+            if (!rowsHtml) {
+              rowsHtml = '<tr><td colspan="8" style="padding: 1rem; color: #444;">No appointment requests yet.</td></tr>';
+            }
+            dashboardContent.innerHTML = createTable('Appointment Requests', headers, rowsHtml);
+            break;
+        }
+
+        document.getElementById('logoutButton').addEventListener('click', async () => {
+          await fetch('/api/admin/logout', { method: 'POST' });
+          await renderLogin();
+        });
+
+        dashboardContent.querySelectorAll('button[data-section]').forEach((button) => {
+          button.addEventListener('click', () => renderSection(button.dataset.section));
+        });
+      } catch (error) {
+        await renderLogin();
+      }
+    }
+
+    async function init() {
+      const status = await fetchAdminStatus();
+      if (status.loggedIn) {
+        await renderSection('appointments');
+      } else {
+        await renderLogin();
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

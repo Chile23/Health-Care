@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - University Health Clinic</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>University Health Clinic</h1>
+                <p class="tagline">Excellence in Student Healthcare</p>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+                <li><a href="book-appointment.html" class="btn-appointment">Book Appointment</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Contact Us</h1>
+            <p>Get in touch with our healthcare team</p>
+        </div>
+    </section>
+
+    <!-- Contact Content -->
+    <section class="content-section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Information -->
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    
+                    <div class="contact-info-item">
+                        <div class="icon">📍</div>
+                        <div>
+                            <h4>Location</h4>
+                            <p>KMU CAMPUS</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="icon">📞</div>
+                        <div>
+                            <h4>Call / WhatsApp</h4>
+                            <p>0767080270</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="icon">✉️</div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>threat23von@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="icon">🕐</div>
+                        <div>
+                            <h4>Hours of Operation</h4>
+                            <p>Monday - Friday: 8:00 AM - 6:00 PM<br>Saturday: 9:00 AM - 2:00 PM<br>Sunday: Closed</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="icon">🚨</div>
+                        <div>
+                            <h4>After Hours</h4>
+                            <p>For medical emergencies, call 911 or visit the nearest emergency room.<br>For non-urgent questions, leave a voicemail and we'll return your call the next business day.</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="icon">🅿️</div>
+                        <div>
+                            <h4>Parking</h4>
+                            <p>Free patient parking available in Lot A adjacent to the clinic. Disabled parking spaces are available near the main entrance.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Appointment Form -->
+                <div class="appointment-form" id="appointment">
+                    <h3>Request an Appointment</h3>
+                    <form id="appointmentForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="studentId">Student/Staff ID</label>
+                                <input type="text" id="studentId" name="studentId">
+                            </div>
+                            <div class="form-group">
+                                <label for="dateOfBirth">Date of Birth</label>
+                                <input type="date" id="dateOfBirth" name="dateOfBirth">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="appointmentType">Appointment Type *</label>
+                            <select id="appointmentType" name="appointmentType" required>
+                                <option value="">Select appointment type</option>
+                                <option value="general">General Check-up</option>
+                                <option value="sick">Sick Visit</option>
+                                <option value="mental">Mental Health</option>
+                                <option value="sports">Sports Medicine</option>
+                                <option value="womens">Women's Health</option>
+                                <option value="immunization">Immunization</option>
+                                <option value="lab">Laboratory Services</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="preferredDate">Preferred Date *</label>
+                                <input type="date" id="preferredDate" name="preferredDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="preferredTime">Preferred Time *</label>
+                                <select id="preferredTime" name="preferredTime" required>
+                                    <option value="">Select time</option>
+                                    <option value="morning">Morning (8AM - 12PM)</option>
+                                    <option value="afternoon">Afternoon (12PM - 4PM)</option>
+                                    <option value="evening">Evening (4PM - 6PM)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reason">Reason for Visit</label>
+                            <textarea id="reason" name="reason" rows="4" placeholder="Please briefly describe the reason for your visit..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="insurance">Insurance Information</label>
+                            <input type="text" id="insurance" name="insurance" placeholder="Insurance provider and policy number (if applicable)">
+                        </div>
+
+                        <button type="submit" class="btn-primary" style="width: 100%;">Submit Appointment Request</button>
+                    </form>
+                    <p id="formMessage" style="margin-top: 1rem; font-size: 0.95rem; color: #1e3a8a;"></p>
+                    <p style="margin-top: 0.75rem; font-size: 0.9rem; color: #666;">* Required fields. We will contact you within 24 hours to confirm your appointment.</p>
+                </div>
+            </div>
+
+            <!-- Map Section -->
+            <div class="service-detail" style="margin-top: 3rem;">
+                <h3>🗺️ Find Us</h3>
+                <p>The University Health Clinic is conveniently located on campus in Building A, adjacent to the Student Union and across from the Library.</p>
+                <div style="background: #e5e7eb; height: 300px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-top: 1rem;">
+                    <p style="color: #666;">[Interactive map would be displayed here]</p>
+                </div>
+                <p style="margin-top: 1rem;"><strong>Directions:</strong></p>
+                <ul>
+                    <li>From Main Campus Entrance: Turn right onto University Drive, proceed 0.5 miles, Building A is on your left.</li>
+                    <li>From Student Union: Exit the east doors, cross the plaza, Building A is directly across.</li>
+                    <li>Public Transit: Campus Bus Route 1 stops at the Health Center stop.</li>
+                </ul>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="service-detail" style="margin-top: 2rem;">
+                <h3>❓ Frequently Asked Questions</h3>
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <h4 style="color: #1e3a8a; margin-bottom: 0.5rem;">Do I need to be a student to use the clinic?</h4>
+                    <p style="color: #666;">While our primary focus is on students, faculty and staff are also welcome to use our services. Some services may have different fee structures for non-students.</p>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <h4 style="color: #1e3a8a; margin-bottom: 0.5rem;">What insurance plans do you accept?</h4>
+                    <p style="color: #666;">We accept most major insurance plans, including the university's student health insurance plan. Please contact us to verify your specific coverage.</p>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <h4 style="color: #1e3a8a; margin-bottom: 0.5rem;">How much does an appointment cost?</h4>
+                    <p style="color: #666;">Costs vary depending on the type of service and your insurance coverage. Many basic services are covered by the student health fee. We offer a sliding scale for uninsured patients.</p>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <h4 style="color: #1e3a8a; margin-bottom: 0.5rem;">Can I walk in without an appointment?</h4>
+                    <p style="color: #666;">While appointments are preferred, we do accept walk-ins for urgent care needs. Wait times vary, so we recommend calling ahead or scheduling an appointment when possible.</p>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <h4 style="color: #1e3a8a; margin-bottom: 0.5rem;">Is my visit confidential?</h4>
+                    <p style="color: #666;">Absolutely. All medical records and visits are strictly confidential in accordance with HIPAA regulations. Your information will not be shared with anyone without your explicit consent, except as required by law.</p>
+                </div>
+
+                <div>
+                    <h4 style="color: #1e3a8a; margin-bottom: 0.5rem;">What should I bring to my appointment?</h4>
+                    <p style="color: #666;">Please bring your student/Staff ID, insurance card (if applicable), a list of current medications, and any relevant medical records. For your first visit, please arrive 15 minutes early to complete registration paperwork.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+      const appointmentForm = document.getElementById('appointmentForm');
+      const formMessage = document.getElementById('formMessage');
+
+      if (appointmentForm) {
+        appointmentForm.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          formMessage.textContent = 'Submitting appointment request...';
+
+          const formData = new FormData(appointmentForm);
+          const payload = Object.fromEntries(formData.entries());
+
+          try {
+            const response = await fetch('/api/appointments', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify(payload)
+            });
+
+            const result = await response.json();
+            if (response.ok) {
+              appointmentForm.reset();
+              formMessage.textContent = 'Appointment request submitted successfully. We will contact you soon.';
+            } else {
+              formMessage.textContent = result.error || 'There was a problem submitting your appointment request.';
+            }
+          } catch (error) {
+            formMessage.textContent = 'Unable to send request. Please try again later.';
+          }
+        });
+      }
+    </script>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Need Immediate Assistance?</h2>
+            <p>Call us at 0767080270 during business hours or 911 for emergencies.</p>
+            <a href="tel:5551234567" class="btn-primary">Call Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>University Health Clinic</h3>
+                    <p>Providing exceptional healthcare services to the university community since 1995.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li>📍 KMU CAMPUS</li>
+                        <li>📞 0767080270</li>
+                        <li>✉️ threat23von@gmail.com</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Hours</h3>
+                    <ul>
+                        <li>Monday - Friday: 8AM - 6PM</li>
+                        <li>Saturday: 9AM - 2PM</li>
+                        <li>Sunday: Closed</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 University Health Clinic. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

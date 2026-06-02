@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Appointment - University Health Clinic</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">
+        <h1>University Health Clinic</h1>
+        <p class="tagline">Book Appointment</p>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="book-appointment.html" class="btn-appointment">Book Appointment</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>Book an Appointment</h1>
+      <p>Request a visit with our clinic staff and we will contact you to confirm the best time.</p>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="container">
+      <div class="appointment-form">
+        <h3>Appointment Request</h3>
+        <form id="appointmentForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name *</label>
+              <input type="text" id="firstName" name="firstName" required>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name *</label>
+              <input type="text" id="lastName" name="lastName" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="studentId">Student/Staff ID</label>
+              <input type="text" id="studentId" name="studentId">
+            </div>
+            <div class="form-group">
+              <label for="dateOfBirth">Date of Birth</label>
+              <input type="date" id="dateOfBirth" name="dateOfBirth">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="appointmentType">Appointment Type *</label>
+            <select id="appointmentType" name="appointmentType" required>
+              <option value="">Select appointment type</option>
+              <option value="general">General Check-up</option>
+              <option value="sick">Sick Visit</option>
+              <option value="mental">Mental Health</option>
+              <option value="sports">Sports Medicine</option>
+              <option value="womens">Women's Health</option>
+              <option value="immunization">Immunization</option>
+              <option value="lab">Laboratory Services</option>
+              <option value="vision">Vision Services</option>
+              <option value="dental">Dental Services</option>
+              <option value="emergency">Emergency Care</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="preferredDate">Preferred Date *</label>
+              <input type="date" id="preferredDate" name="preferredDate" required>
+            </div>
+            <div class="form-group">
+              <label for="preferredTime">Preferred Time *</label>
+              <select id="preferredTime" name="preferredTime" required>
+                <option value="">Select time</option>
+                <option value="morning">Morning (8AM - 12PM)</option>
+                <option value="afternoon">Afternoon (12PM - 4PM)</option>
+                <option value="evening">Evening (4PM - 6PM)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reason">Reason for Visit</label>
+            <textarea id="reason" name="reason" rows="4" placeholder="Please briefly describe the reason for your visit..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="insurance">Insurance Information</label>
+            <input type="text" id="insurance" name="insurance" placeholder="Insurance provider and policy number (if applicable)">
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%;">Submit Appointment Request</button>
+        </form>
+        <p id="formMessage" style="margin-top: 1rem; font-size: 0.95rem; color: #1e3a8a;"></p>
+        <p style="margin-top: 0.75rem; font-size: 0.9rem; color: #666;">* Required fields. We will contact you within 24 hours to confirm your appointment.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <h3>University Health Clinic</h3>
+          <p>Providing exceptional healthcare services to the university community since 1995.</p>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Contact Info</h3>
+          <ul>
+            <li>📍 KMU CAMPUS</li>
+            <li>📞 0767080270</li>
+            <li>✉️ threat23von@gmail.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 University Health Clinic. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const appointmentForm = document.getElementById('appointmentForm');
+    const formMessage = document.getElementById('formMessage');
+
+    if (appointmentForm) {
+      appointmentForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        formMessage.textContent = 'Submitting appointment request...';
+
+        const formData = new FormData(appointmentForm);
+        const payload = Object.fromEntries(formData.entries());
+
+        try {
+          const response = await fetch('/api/appointments', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          const result = await response.json();
+          if (response.ok) {
+            appointmentForm.reset();
+            formMessage.textContent = 'Appointment request submitted successfully. We will contact you soon.';
+          } else {
+            formMessage.textContent = result.error || 'There was a problem submitting your appointment request.';
+          }
+        } catch (error) {
+          formMessage.textContent = 'Unable to send request. Please try again later.';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
